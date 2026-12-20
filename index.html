@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDPI Prep 2027 | Convert your IIM call</title>
+<meta name="description" content="Mock interviews, WAT prep, essay review and 1:1 mentoring to convert your IIM call.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy: '#14213d', cream: '#f1ede5', ember: '#e2572b' },
+    fontFamily: { display: ['Anton', 'Impact', 'sans-serif'], body: ['"Work Sans"', 'system-ui', 'sans-serif'] }
+  } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Work Sans', system-ui, sans-serif; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .modal-open { overflow: hidden; }
+</style>
+</head>
+
+<body class="bg-cream text-navy antialiased">
+
+<!-- ============ HERO ============ -->
+<header class="max-w-6xl mx-auto px-5 pt-8 pb-14 md:pt-14 grid md:grid-cols-2 gap-10 items-center">
+  <div>
+    <p class="font-semibold text-sm text-navy/70">GDPI Prep 2027 &middot; for students with an IIM call</p>
+    <h1 class="font-display uppercase text-6xl sm:text-7xl md:text-8xl leading-[0.95] mt-4">Convert<br>the call<span class="text-ember">.</span></h1>
+    <p class="mt-6 text-lg max-w-md">You have the IIM call. Now the interview decides it. Pick the support that fits, from two mock interviews to a full season of one-on-one mentoring.</p>
+    <!-- PRIMARY CTA: scrolls to pricing -->
+    <a href="#plans" class="inline-block mt-8 bg-ember text-white font-semibold px-8 py-4 rounded-md hover:bg-navy transition-colors focus:outline-none focus-visible:ring-4 ring-navy/40">Enroll now</a>
+    <p class="mt-3 text-sm text-navy/70">Pay by UPI. Plans start at &#8377;999.</p>
+  </div>
+  <!-- FLYER: replace images/flyer.png with your file (keep the same name or edit src) -->
+  <img src="images/flyer.png" alt="GDPI Prep 2027 plans: Mocks Only 999, Starter 2,499, Essentials 4,999, 1:1 Mentor Support 6,999" class="w-full rounded-md shadow-xl ring-1 ring-navy/10">
+</header>
+
+<!-- ============ PLANS ============ -->
+<section id="plans" class="bg-white py-16 scroll-mt-4">
+  <div class="max-w-6xl mx-auto px-5">
+    <h2 class="font-display uppercase text-4xl md:text-5xl">Choose your plan</h2>
+    <p class="mt-3 max-w-xl text-navy/80">Every plan includes mock interviews. The more you add, the more feedback you get before the real thing.</p>
+    <!-- Cards are generated from the PLANS array in the script below. Edit text/prices there. -->
+    <div id="planGrid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </div>
+</section>
+
+<!-- ============ MENTOR ============ -->
+<section class="bg-navy text-cream py-16">
+  <div class="max-w-5xl mx-auto px-5 grid md:grid-cols-[300px_1fr] gap-10 items-center">
+    <!-- MENTOR PHOTO: images/mentor.jpg -->
+    <div class="w-full max-w-xs aspect-[4/5] rounded-md overflow-hidden bg-cream/10">
+      <img src="images/mentor.jpg" alt="Divyansh Kothari, your mentor" class="w-full h-full object-cover object-top">
+    </div>
+    <div>
+      <h2 class="font-display uppercase text-4xl md:text-5xl">Your mentor</h2>
+      <p class="mt-3 text-2xl font-semibold text-ember">Divyansh Kothari</p>
+      <p class="mt-1 text-cream/90">Selected for IIM Ahmedabad PGP, batch 2027&ndash;29</p>
+
+      <dl class="mt-8 grid grid-cols-2 gap-6 max-w-md">
+        <div class="border-t-2 border-ember pt-3">
+          <dt class="text-sm text-cream/70">CAT percentile</dt>
+          <dd class="font-display text-5xl">99.96</dd>
+        </div>
+        <div class="border-t-2 border-ember pt-3">
+          <dt class="text-sm text-cream/70">Calls converted</dt>
+          <dd class="text-lg font-semibold mt-1 leading-snug">IIM A, C, K, L, I, M and FMS</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer class="py-10 text-center text-sm text-navy/70 px-5">
+  <p>Questions before you enroll? <a class="underline font-medium" id="footerWa" href="#">Message us on WhatsApp</a></p>
+  <p class="mt-2">&copy; 2026 GDPI Prep 2027</p>
+</footer>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div id="modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="absolute inset-0 bg-navy/70" data-close></div>
+  <div class="relative h-full overflow-y-auto flex items-end sm:items-center justify-center p-0 sm:p-5 pointer-events-none">
+    <div class="pointer-events-auto bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-lg p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 id="modalTitle" class="font-display uppercase text-3xl leading-none">Checkout</h3>
+          <p id="planLine" class="mt-2 font-semibold"></p>
+        </div>
+        <button data-close class="text-2xl leading-none px-2 text-navy/60 hover:text-navy" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- STEP 1: lead form -->
+      <form id="step1" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-semibold mb-1">Full name</label>
+          <input id="name" autocomplete="name" class="w-full border border-navy/30 rounded-md px-3 py-3 focus:outline-none focus:ring-2 ring-ember" placeholder="As you want it on your profile">
+          <p class="err text-sm text-red-700 mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="phone" class="block text-sm font-semibold mb-1">WhatsApp / phone number</label>
+          <div class="flex">
+            <span class="border border-r-0 border-navy/30 rounded-l-md px-3 py-3 bg-cream">+91</span>
+            <input id="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" class="w-full border border-navy/30 rounded-r-md px-3 py-3 focus:outline-none focus:ring-2 ring-ember" placeholder="10-digit mobile number">
+          </div>
+          <p class="err text-sm text-red-700 mt-1 hidden"></p>
+        </div>
+        <button class="w-full bg-ember text-white font-semibold py-3.5 rounded-md hover:bg-navy transition-colors">Continue to payment</button>
+      </form>
+
+      <!-- STEP 2: QR + UTR -->
+      <div id="step2" class="mt-6 hidden">
+        <p class="text-sm">Pay exactly <strong id="amtText"></strong> using any UPI app. If you scan the QR, type this amount in yourself.</p>
+        <!-- QR IMAGE: swapped per plan. Files: images/qr-1.png ... qr-4.png (see PLANS array) -->
+        <div class="mt-4 mx-auto w-64 h-72 border border-navy/20 rounded-md flex items-center justify-center overflow-hidden bg-white">
+          <img id="qrImg" alt="UPI QR code" class="w-full h-full object-contain">
+        </div>
+        <p class="text-center text-sm mt-3 text-navy/80">Scan with GPay, PhonePe or Paytm</p>
+
+        <!-- On a phone you cannot scan your own screen, so this opens the UPI app directly -->
+        <a id="upiLink" href="#" class="mt-4 block text-center border-2 border-navy font-semibold py-3 rounded-md hover:bg-navy hover:text-white transition-colors">Pay in my UPI app</a>
+
+        <form id="payForm" class="mt-6 space-y-3" novalidate>
+          <label for="utr" class="block text-sm font-semibold">After paying, enter the 12-digit UPI transaction ID (UTR)</label>
+          <input id="utr" inputmode="numeric" maxlength="12" class="w-full border border-navy/30 rounded-md px-3 py-3 tracking-widest focus:outline-none focus:ring-2 ring-ember" placeholder="123456789012">
+          <p class="err text-sm text-red-700 hidden"></p>
+          <button class="w-full bg-ember text-white font-semibold py-3.5 rounded-md hover:bg-navy transition-colors">I have completed payment</button>
+        </form>
+        <button id="back" class="mt-3 w-full text-sm underline text-navy/70">Change plan or details</button>
+      </div>
+
+      <!-- STEP 3: confirmation -->
+      <div id="step3" class="mt-6 hidden text-center">
+        <div class="mx-auto w-14 h-14 rounded-full bg-navy text-white flex items-center justify-center text-2xl">&#10003;</div>
+        <h4 class="font-display uppercase text-3xl mt-4">Payment received</h4>
+        <p class="mt-2 text-navy/80">We will verify your transaction ID and confirm your enrollment on WhatsApp within a few hours.</p>
+        <p class="mt-4 text-sm text-left bg-cream rounded-md p-4"><strong>Next steps</strong><br>1. Join the onboarding group below.<br>2. Your mentor will share your session schedule there.<br>3. Keep your payment screenshot handy.</p>
+        <a id="waJoin" href="#" target="_blank" rel="noopener" class="mt-5 block bg-ember text-white font-semibold py-3.5 rounded-md hover:bg-navy transition-colors">Join the WhatsApp group</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG: edit everything you need in this block
+   ===================================================================== */
+const CONFIG = {
+  upiId: '9356801622@pthdfc',              // your UPI ID (used for the "Pay in my UPI app" button)
+  payeeName: 'Divyansh Kothari',
+  whatsappGroupLink: 'https://chat.whatsapp.com/XXXXXXXX', // onboarding group invite link
+  supportWhatsApp: '91XXXXXXXXXX',    // number with country code, no + (for the footer link)
+
+  /* LEAD / PAYMENT WEBHOOK
+     Paste your Google Apps Script web app URL (or Make/Zapier/n8n webhook) here.
+     Two events are sent: "lead" (after Step 1) and "payment_claimed" (after UTR). */
+  webhookUrl: ''                      // e.g. 'https://script.google.com/macros/s/XXXX/exec'
+};
+
+/* =====================================================================
+   PLANS: edit titles, prices, highlights and QR file names here.
+   Each qr file must be the UPI QR for exactly that amount.
+   ===================================================================== */
+const PLANS = [
+  { id: 1, name: 'Mocks Only', price: 999, tagline: 'Test yourself before the real thing.',
+    qr: 'images/qr-1.png',   // QR_Course_1
+    points: ['2 mock interviews'] },
+  { id: 2, name: 'Starter', price: 2499, tagline: 'Get the fundamentals right before your calls.',
+    qr: 'images/qr-2.png',   // QR_Course_2
+    points: ['2 one-on-one sessions in total', 'Common RCA and guesstimate session', '1 mock interview'] },
+  { id: 3, name: 'Essentials', price: 4999, tagline: 'Structured prep with WAT practice, essay review and WhatsApp support.',
+    qr: 'images/qr-3.png',   // QR_Course_3
+    points: ['3 one-on-one sessions across the weeks', 'Common RCA and guesstimate session', 'WAT preparation', 'Essay review during form filling', 'WhatsApp mentor support', '1 mock interview'] },
+  { id: 4, name: '1:1 Mentor Support', price: 6999, featured: true, badge: 'Most complete',
+    tagline: 'A complete one-on-one journey from form filling to the final interview.',
+    qr: 'images/qr-4.png',   // QR_Course_4
+    points: ['5 one-on-one sessions across the weeks (more if your mentor recommends them)', 'Common RCA and guesstimate session', 'WAT preparation', 'Essay review during form filling', 'Constant WhatsApp mentor support', '3 mock interviews'] }
+];
+
+/* ===================== Rendering ===================== */
+const inr = n => '\u20B9' + n.toLocaleString('en-IN');
+const grid = document.getElementById('planGrid');
+
+grid.innerHTML = PLANS.map(p => `
+  <article class="flex flex-col rounded-md p-6 ${p.featured ? 'bg-navy text-cream border-t-4 border-ember' : 'bg-cream border-t-4 border-navy'}">
+    <h3 class="font-semibold text-lg">${p.name}</h3>
+    ${p.badge ? `<p class="text-sm text-ember font-semibold">${p.badge}</p>` : ''}
+    <p class="font-display text-5xl mt-3">${inr(p.price)}</p>
+    <p class="mt-3 text-sm ${p.featured ? 'text-cream/80' : 'text-navy/75'}">${p.tagline}</p>
+    <ul class="mt-5 space-y-2.5 text-sm flex-1">
+      ${p.points.map(x => `<li class="flex gap-2"><span class="text-ember font-bold">&ndash;</span><span>${x}</span></li>`).join('')}
+    </ul>
+    <button data-plan="${p.id}" class="mt-7 w-full font-semibold py-3.5 rounded-md transition-colors focus:outline-none focus-visible:ring-4 ring-ember/50 ${p.featured ? 'bg-ember text-white hover:bg-white hover:text-navy' : 'bg-navy text-white hover:bg-ember'}">Select ${p.name}</button>
+  </article>`).join('');
+
+document.getElementById('footerWa').href = 'https://wa.me/' + CONFIG.supportWhatsApp;
+document.getElementById('waJoin').href = CONFIG.whatsappGroupLink;
+
+/* ===================== Checkout logic ===================== */
+const $ = id => document.getElementById(id);
+const modal = $('modal'), s1 = $('step1'), s2 = $('step2'), s3 = $('step3');
+let plan = null, lead = {};
+
+function show(step) {
+  [s1, s2, s3].forEach(el => el.classList.add('hidden'));
+  step.classList.remove('hidden');
+}
+function openModal(p) {
+  plan = p; lead = {};
+  $('planLine').textContent = p.name + ' \u00B7 ' + inr(p.price);
+  document.querySelectorAll('.err').forEach(e => e.classList.add('hidden'));
+  show(s1);
+  modal.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  setTimeout(() => $('name').focus(), 50);
+}
+function closeModal() {
+  modal.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+}
+function setErr(input, msg) {
+  const e = input.parentNode.querySelector('.err') || input.closest('div').parentNode.querySelector('.err');
+  if (!e) return;
+  e.textContent = msg || ''; e.classList.toggle('hidden', !msg);
+}
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('[data-plan]');
+  if (b) openModal(PLANS.find(p => p.id == b.dataset.plan));
+});
+modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('phone').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, ''));
+$('utr').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, ''));
+
+/* Send data to your webhook / Google Sheet. Failures never block the student. */
+function sendToSheet(event, extra = {}) {
+  if (!CONFIG.webhookUrl) { console.log('[webhook not set]', event, extra); return; }
+  const payload = { event, time: new Date().toISOString(), plan: plan.name, amount: plan.price, ...lead, ...extra };
+  fetch(CONFIG.webhookUrl, {
+    method: 'POST', mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // text/plain avoids CORS preflight on Apps Script
+    body: JSON.stringify(payload)
+  }).catch(err => console.warn('Webhook failed', err));
+}
+
+/* STEP 1: validate and capture the lead */
+s1.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('name').value.trim(), phone = $('phone').value.trim();
+  let ok = true;
+  if (name.length < 3) { setErr($('name'), 'Enter your full name.'); ok = false; } else setErr($('name'), '');
+  if (!/^[6-9]\d{9}$/.test(phone)) { setErr($('phone'), 'Enter a valid 10-digit mobile number.'); ok = false; } else setErr($('phone'), '');
+  if (!ok) return;
+
+  lead = { name, phone };
+  sendToSheet('lead');   // saved even if the student never pays
+
+  // QR for the selected plan
+  $('qrImg').src = plan.qr;
+  $('qrImg').onerror = function () {
+    this.removeAttribute('src');
+    this.parentNode.innerHTML = '<span class="text-sm text-navy/60 text-center px-3">Add ' + plan.qr + '</span>';
+  };
+  $('amtText').textContent = inr(plan.price);
+  const note = encodeURIComponent('GDPI ' + plan.name + ' ' + phone);
+  $('upiLink').href = `upi://pay?pa=${CONFIG.upiId}&pn=${encodeURIComponent(CONFIG.payeeName)}&am=${plan.price}&cu=INR&tn=${note}`;
+  show(s2);
+});
+
+/* STEP 2: confirm payment with UTR */
+$('payForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const utr = $('utr').value.trim();
+  if (!/^\d{12}$/.test(utr)) { setErr($('utr'), 'The UTR is 12 digits. Find it in your UPI app under payment details.'); return; }
+  setErr($('utr'), '');
+  sendToSheet('payment_claimed', { utr });
+  show(s3);
+});
+$('back').addEventListener('click', () => show(s1));
+</script>
+</body>
+</html>
